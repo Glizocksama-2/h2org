@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ArrowRight, ArrowDown, Droplet } from 'lucide-react';
-import solarPanelsImage from '../assets/images/solar_panels.png';
+import { getOptimizedPaths } from './imageUtils';
+
+const solarPanelsPaths = getOptimizedPaths('/optimized-images/solar_panels');
 
 function StatCounter({ target, suffix = '', label }) {
   const [count, setCount] = useState(0);
@@ -8,42 +10,42 @@ function StatCounter({ target, suffix = '', label }) {
   const animatedRef = useRef(false);
 
   useEffect(() => {
-    const observer = new IntersectionObserver((entries) => {
-      const entry = entries[0];
-      if (entry.isIntersecting && !animatedRef.current) {
-        animatedRef.current = true;
-        let start = 0;
-        const duration = 1500;
-        const startTime = performance.now();
+      const observer = new IntersectionObserver((entries) => {
+        const entry = entries[0];
+        if (entry.isIntersecting && !animatedRef.current) {
+          animatedRef.current = true;
+          const duration = 1500;
+          const startTime = performance.now();
 
-        const animate = (currentTime) => {
-          const elapsedTime = currentTime - startTime;
-          const progress = Math.min(elapsedTime / duration, 1);
-          // Easing out quadratic
-          const easeProgress = progress * (2 - progress);
-          const currentCount = Math.floor(easeProgress * target);
-          
-          setCount(currentCount);
+          const animate = (currentTime) => {
+            const elapsedTime = currentTime - startTime;
+            const progress = Math.min(elapsedTime / duration, 1);
+            // Easing out quadratic
+            const easeProgress = progress * (2 - progress);
+            const currentCount = Math.floor(easeProgress * target);
 
-          if (progress < 1) {
-            requestAnimationFrame(animate);
-          } else {
-            setCount(target);
-          }
-        };
+            setCount(currentCount);
 
-        requestAnimationFrame(animate);
+            if (progress < 1) {
+              requestAnimationFrame(animate);
+            } else {
+              setCount(target);
+            }
+          };
+
+          requestAnimationFrame(animate);
+        }
+      }, { threshold: 0.1 });
+
+      const currentElement = elementRef.current;
+      if (currentElement) {
+        observer.observe(currentElement);
       }
-    }, { threshold: 0.1 });
 
-    if (elementRef.current) {
-      observer.observe(elementRef.current);
-    }
-
-    return () => {
-      if (elementRef.current) observer.disconnect();
-    };
-  }, [target]);
+      return () => {
+        if (currentElement) observer.disconnect();
+      };
+    }, [target]);
 
   return (
     <div className="hero-stat" ref={elementRef}>
@@ -59,7 +61,7 @@ export default function Hero() {
   return (
     <div className="hero-container" id="home">
       <section className="hero">
-        <div className="hero-bg" style={{ backgroundImage: `url(${solarPanelsImage})` }}></div>
+              <div className="hero-bg" style={{ backgroundImage: `url(${solarPanelsPaths.src})` }}></div>
         <div className="hero-content">
           <div className="hero-badge animate-fade-in-up">
             <Droplet size={14} fill="currentColor" style={{ marginRight: '6px' }} />

@@ -1,6 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 import { Droplet, School, Leaf, Sparkles } from 'lucide-react';
-import communityImage from '../assets/images/community_gathering.png';
+import { getOptimizedPaths } from './imageUtils';
+
+const communityPaths = getOptimizedPaths('/optimized-images/community_gathering');
 
 export default function ImpactCards() {
   const containerRef = useRef(null);
@@ -49,7 +51,7 @@ export default function ImpactCards() {
                 <span className="impact-icon-label">Sustainable Agriculture</span>
               </div>
             </div>
-            <div className="bento-media" style={{ backgroundImage: `url(${communityImage})` }}>
+            <div className="bento-media" style={{ backgroundImage: `url(${communityPaths.src})` }}>
               <div className="bento-media-overlay"></div>
             </div>
           </div>

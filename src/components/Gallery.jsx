@@ -1,44 +1,49 @@
 import React, { useEffect, useRef } from 'react';
 import { Camera, MapPin } from 'lucide-react';
-import drinkingWaterImage from '../assets/images/drinking_water.png';
-import boreholeImage from '../assets/images/borehole.png';
-import classroomImage from '../assets/images/classroom.png';
-import solarPanelsImage from '../assets/images/solar_panels.png';
-import communityGatheringImage from '../assets/images/community_gathering.png';
+import { getOptimizedPaths } from './imageUtils';
+import { OptimizedImage } from './OptimizedImage';
+
+const imagePaths = {
+  drinkingWater: getOptimizedPaths('/optimized-images/drinking_water'),
+  borehole: getOptimizedPaths('/optimized-images/borehole'),
+  classroom: getOptimizedPaths('/optimized-images/classroom'),
+  solarPanels: getOptimizedPaths('/optimized-images/solar_panels'),
+  communityGathering: getOptimizedPaths('/optimized-images/community_gathering'),
+};
 
 const items = [
   {
-    image: drinkingWaterImage,
+    image: imagePaths.drinkingWater,
     title: 'Safe drinking water tap',
     loc: 'Kajiado County',
     gridClass: 'tall',
   },
   {
-    image: boreholeImage,
+    image: imagePaths.borehole,
     title: 'Solar pump array installation',
     loc: 'Ildamat Village',
     gridClass: 'wide',
   },
   {
-    image: classroomImage,
+    image: imagePaths.classroom,
     title: 'Empowered learning and health',
     loc: 'Molo Primary School',
     gridClass: '',
   },
   {
-    image: solarPanelsImage,
+    image: imagePaths.solarPanels,
     title: 'Clean energy for water grids',
     loc: 'Nairobi Rural Outposts',
     gridClass: '',
   },
   {
-    image: communityGatheringImage,
+    image: imagePaths.communityGathering,
     title: 'Water management cooperative',
     loc: 'Machakos County',
     gridClass: 'wide',
   },
   {
-    image: drinkingWaterImage,
+    image: imagePaths.drinkingWater,
     title: 'Daily health checks at school',
     loc: 'Nakuru County',
     gridClass: '',
@@ -76,19 +81,40 @@ export default function Gallery() {
         </div>
 
         <div className="gallery-grid reveal">
-          {items.map((item, idx) => (
-            <div key={idx} className={`gallery-item ${item.gridClass}`}>
-              <img src={item.image} alt={item.title} />
-              <div className="gallery-caption">
-                <span className="gallery-caption-title">{item.title}</span>
-                <span className="gallery-caption-location">
-                  <MapPin size={12} style={{ marginRight: '4px', display: 'inline', verticalAlign: 'middle' }} />
-                  {item.loc}
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
+                          {items.map((item, idx) => (
+                            <div
+                              key={idx}
+                              className={`gallery-item ${item.gridClass}`}
+                              tabIndex={0}
+                              role="button"
+                              onKeyDown={(e) => {
+                                if (e.key === 'Enter' || e.key === ' ') {
+                                  e.preventDefault();
+                                  e.currentTarget.click();
+                                }
+                              }}
+                            >
+                              <OptimizedImage
+                        src={item.image.src}
+                        avifSrc={item.image.avifSrc}
+                        webpSrc={item.image.webpSrc}
+                        alt={item.title}
+                        width={400}
+                        height={300}
+                        loading="lazy"
+                        decoding="async"
+                        className="gallery-img"
+                      />
+                      <div className="gallery-caption">
+                        <span className="gallery-caption-title">{item.title}</span>
+                        <span className="gallery-caption-location">
+                          <MapPin size={12} style={{ marginRight: '4px', display: 'inline', verticalAlign: 'middle' }} />
+                          {item.loc}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
       </div>
 
       <style dangerouslySetInnerHTML={{ __html: `
@@ -100,15 +126,22 @@ export default function Gallery() {
         }
 
         .gallery-item {
-          border-radius: var(--radius-xl);
-          overflow: hidden;
-          position: relative;
-          cursor: pointer;
-          box-shadow: var(--shadow-sm);
-          border: 1px solid rgba(15, 27, 45, 0.08);
-        }
+                  border-radius: var(--radius-xl);
+                  overflow: hidden;
+                  position: relative;
+                  cursor: pointer;
+                  box-shadow: var(--shadow-sm);
+                  border: 1px solid rgba(15, 27, 45, 0.08);
+                  outline: none;
+                }
 
-        .gallery-item.tall {
+                .gallery-item:focus-visible {
+                  outline: none;
+                  box-shadow: 0 0 0 3px #d2ff00, var(--shadow-sm);
+                  border-color: #d2ff00;
+                }
+
+                .gallery-item.tall {
           grid-row: span 2;
         }
 

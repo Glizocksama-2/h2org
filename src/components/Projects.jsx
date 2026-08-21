@@ -1,12 +1,16 @@
 import React, { useEffect, useRef } from 'react';
 import { MapPin, Users, Calendar, ArrowRight } from 'lucide-react';
-import boreholeImage from '../assets/images/borehole.png';
-import drinkingWaterImage from '../assets/images/drinking_water.png';
-import communityGatheringImage from '../assets/images/community_gathering.png';
+import { getOptimizedPaths } from './imageUtils';
+
+const imagePaths = {
+  borehole: getOptimizedPaths('/optimized-images/borehole'),
+  drinkingWater: getOptimizedPaths('/optimized-images/drinking_water'),
+  communityGathering: getOptimizedPaths('/optimized-images/community_gathering'),
+};
 
 const projects = [
   {
-    image: boreholeImage,
+    image: imagePaths.borehole,
     status: 'Completed',
     statusClass: 'status-completed',
     location: 'Kajiado County',
@@ -18,7 +22,7 @@ const projects = [
     dateLabel: 'Completed',
   },
   {
-    image: drinkingWaterImage,
+    image: imagePaths.drinkingWater,
     status: 'Active',
     statusClass: 'status-active',
     location: 'Nakuru County',
@@ -30,7 +34,7 @@ const projects = [
     dateLabel: 'Completed',
   },
   {
-    image: communityGatheringImage,
+    image: imagePaths.communityGathering,
     status: 'Planned',
     statusClass: 'status-planned',
     location: 'Machakos County',
@@ -88,14 +92,13 @@ export default function Projects() {
               style={{ transitionDelay: `${idx * 100}ms` }}
             >
               {/* Media Column */}
-              <div className="project-media-col">
-                <div className="project-img-wrapper">
-                  <img src={project.image} alt={project.title} />
-                  <span className={`project-status ${project.statusClass}`}>
-                    {project.status}
-                  </span>
-                </div>
-              </div>
+                            <div className="project-media-col">
+                              <div className="project-img-wrapper" style={{ backgroundImage: `url(${project.image.src})` }}>
+                                <span className={`project-status ${project.statusClass}`}>
+                                  {project.status}
+                                </span>
+                              </div>
+                            </div>
 
               {/* Content Column */}
               <div className="project-content-col">
@@ -168,24 +171,21 @@ export default function Projects() {
         }
 
         .project-img-wrapper {
-          position: relative;
-          border-radius: var(--radius-xl); /* High radius 2.5rem */
-          overflow: hidden;
-          box-shadow: var(--shadow-lg); /* Wide spread, diffused shadow */
-          border: 1px solid rgba(255, 255, 255, 0.08);
-          aspect-ratio: 16 / 10;
-        }
+                  position: relative;
+                  border-radius: var(--radius-xl); /* High radius 2.5rem */
+                  overflow: hidden;
+                  box-shadow: var(--shadow-lg); /* Wide spread, diffused shadow */
+                  border: 1px solid rgba(255, 255, 255, 0.08);
+                  aspect-ratio: 16 / 10;
+                  background-size: cover;
+                  background-position: center;
+                  background-repeat: no-repeat;
+                  transition: var(--transition);
+                }
 
-        .project-img-wrapper img {
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          transition: var(--transition);
-        }
-
-        .project-row:hover .project-img-wrapper img {
-          transform: scale(1.04);
-        }
+                .project-img-wrapper:hover {
+                  transform: scale(1.04);
+                }
 
         .project-status {
           position: absolute;

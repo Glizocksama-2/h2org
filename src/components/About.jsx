@@ -1,6 +1,9 @@
 import React, { useEffect, useRef } from 'react';
 import { Droplet, Leaf, GraduationCap, Compass, Heart, MapPin } from 'lucide-react';
-import classroomImage from '../assets/images/classroom.png';
+import { getOptimizedPaths } from './imageUtils';
+import { OptimizedImage } from './OptimizedImage';
+
+const classroomPaths = getOptimizedPaths('/optimized-images/classroom');
 
 const pillars = [
   { icon: <Droplet size={18} />, title: 'Water & Sanitation' },
@@ -39,12 +42,22 @@ export default function About() {
       <div className="container">
         <div className="about-grid">
           <div className="about-image-wrap reveal">
-            <img src={classroomImage} alt="Children in a bright classroom" className="about-img" />
-            <div className="about-image-badge">
-              <MapPin size={14} style={{ marginRight: '4px' }} />
-              Nairobi, Kenya · Est. 2019
-            </div>
-          </div>
+                      <OptimizedImage
+                        src={classroomPaths.src}
+                        avifSrc={classroomPaths.avifSrc}
+                        webpSrc={classroomPaths.webpSrc}
+                        alt="Children in a bright classroom"
+                        width={800}
+                        height={480}
+                        loading="lazy"
+                        decoding="async"
+                        className="about-img"
+                      />
+                      <div className="about-image-badge">
+                        <MapPin size={14} style={{ marginRight: '4px' }} />
+                        Nairobi, Kenya · Est. 2019
+                      </div>
+                    </div>
           
           <div className="about-text-wrap reveal">
             <div className="section-label">
