@@ -19,6 +19,10 @@
   --text: #0F172A;
   --text-muted: #64748B;
   
+  /* Focus ring token (h2org uses teal-glow as accent) */
+  --focus-ring: #5EEEF5;
+  --focus-ring-rgb: 94, 238, 245;
+  
   /* Slate Scale for borders / utility */
   --gray-50: #F8FAFC;
   --gray-100: #F1F5F9;
